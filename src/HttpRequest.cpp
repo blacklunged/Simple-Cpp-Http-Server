@@ -39,8 +39,8 @@ HttpRequest HttpRequest::parse(const std::string& raw_request) {
         request.version.pop_back();
     }
 
-    std::transform(request.method.begin(), request.method.end(), request.method.end(),
-                     [](unsigned char c) { return std::tolower(c); });
+    std::transform(request.method.begin(), request.method.end(), request.method.begin(),
+                     [](unsigned char c) { return std::toupper(c); });
 
     while(std::getline(request_stream, line)) {
         if (line.empty() || line == "\r") {

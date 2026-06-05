@@ -35,6 +35,12 @@ HttpResponse HttpResponse::notFound(){
 }
 
 
+HttpResponse HttpResponse::withoutBody() const {
+    HttpResponse r(status_code, status_text);
+    r.headers = headers;
+    return r;
+}
+
 HttpResponse HttpResponse::badRequest(){
     HttpResponse response(400, "Bad Request");
     std::string content = "<html><body><h1>400 Bad Request</h1></body></html>";

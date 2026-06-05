@@ -7,8 +7,8 @@ Socket::Socket(Type type): m_fd(-1), m_type(type){
 
 Socket::Socket(int file_descriptor): m_fd(file_descriptor), m_type(Type::TCP){
     if (!isValid() ) {
-        Logger::logError("Invalid file descriptor! " + m_fd);
-        throw std::invalid_argument("ivalid file descriptor!");
+        Logger::logError("Invalid file descriptor! " + std::to_string(m_fd));
+        throw std::invalid_argument("invalid file descriptor!");
     }
 }
 

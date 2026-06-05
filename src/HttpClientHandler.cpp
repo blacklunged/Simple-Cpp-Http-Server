@@ -139,42 +139,7 @@ HttpResponse HttpClientHandler::handleGet(const HttpRequest& request) const {
 }
 
 HttpResponse HttpClientHandler::handleHead(const HttpRequest& request) const {
-    std::string file_path = resolvePath(request.path);
-
-    if (!isPathSafe(file_path)) {
-        Logger::logError("Forbidden path (HEAD): " + file_path +
-                         " for request path " + request.path);
-        return HttpResponse::forbidden();
-    }
-
-    std::ifstream file(file_path, std::ios::binary | std::ios::ate);
-    if (!file.is_open()) {
-        Logger::logInfo("File not found (HEAD): " + file_path);
-        return HttpResponse::notFound();
-    }
-
-    std::streamsize size = file.tellg();
-    if (size < 0) {
-        Logger::logError("Failed to get file size (HEAD): " + file_path);
-        return HttpResponse::notFound();
-    }
-    file.seekg(0, std::ios::beg);
-
-    std::vector<char> buffer(static_cast<size_t>(size));
-    if (!file.read(buffer.data(), size)) {
-        Logger::logError("Failed to read file (HEAD): " + file_path);
-        return HttpResponse::notFound();
-    }
-
-    Logger::logInfo(
-        "Served file headers (HEAD): " + file_path +
-        " size=" + std::to_string(size) +
-        " mime=" + getMimeType(file_path)
-    );
-
-    HttpResponse response = HttpResponse::ok("", getMimeType(file_path));
-    response.body.clear();
-    return response;
+    return handleGet(request).withoutBody();
 }
 
 std::string HttpClientHandler::resolvePath(const std::string& request_path) const {

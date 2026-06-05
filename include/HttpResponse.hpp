@@ -18,5 +18,7 @@ class HttpResponse{
         static HttpResponse forbidden();
         static HttpResponse notFound();
         static HttpResponse badRequest();
+
+        HttpResponse withoutBody() const;
 }; 
 #endif
